@@ -1,0 +1,14 @@
+{
+ "error": "No symbol: We list MCP1700T-5002E/MB in SOT-23, and its datasheet's text gives it SOT-89-3 (p.28). Pin numbers and pads differ between packages.",
+ "error_type": "symbol_refused",
+ "retriable": false,
+ "reason": "package_differs",
+ "hint": "Look at the ordering table to see which one you have, read section='pinout', and pick the column or drawing of that package yourself.",
+ "_meta": {
+  "tool": "read_datasheet",
+  "request_id": "00000000000000000000000000000000",
+  "cost_cents": 0,
+  "status_code": 422,
+  "duration_ms": 900
+ }
+}

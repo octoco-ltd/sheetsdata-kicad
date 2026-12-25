@@ -1,0 +1,14 @@
+{
+ "error": "No symbol: We have STM32F446RCT6's pinout from one reading of the datasheet, and could not confirm it on the page for pins 4, 6, 55.",
+ "error_type": "symbol_refused",
+ "retriable": false,
+ "reason": "not_on_the_page",
+ "hint": "Read the pins with section='pinout' (it shows them with what is not certain about them) and check them against the datasheet before you draw the symbol.",
+ "_meta": {
+  "tool": "read_datasheet",
+  "request_id": "00000000000000000000000000000000",
+  "cost_cents": 0,
+  "status_code": 422,
+  "duration_ms": 900
+ }
+}

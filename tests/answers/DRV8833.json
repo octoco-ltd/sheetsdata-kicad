@@ -1,0 +1,14 @@
+{
+ "error": "No symbol: DRV8833 comes in more than one package, and the pin numbers depend on it. The datasheet's ordering table has DRV8833PWPR: HTSSOP-16; DRV8833PWPRG4: HTSSOP-16; DRV8833RTYR: QFN-16; DRV8833RTYT: QFN-16; DRV8833PW: TSSOP-16; DRV8833PWR: TSSOP-16; DRV8833: WQFN-16.",
+ "error_type": "symbol_refused",
+ "retriable": false,
+ "reason": "package_open",
+ "hint": "Ask again with the order number of the one you use.",
+ "_meta": {
+  "tool": "read_datasheet",
+  "request_id": "00000000000000000000000000000000",
+  "cost_cents": 0,
+  "status_code": 422,
+  "duration_ms": 900
+ }
+}

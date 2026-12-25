@@ -1,0 +1,32 @@
+{
+ "part_number": "TPS7A2033PYCJR",
+ "manufacturer": "Texas Instruments",
+ "document_type": "datasheet",
+ "document_id": "7f9c5a13-f40b-4ffc-89d5-1fd74297c69e",
+ "component_id": "63d6ee56-5ed2-41e5-b7e7-3e855dc4d35b",
+ "matched_requested_part": true,
+ "document_scope": "family",
+ "section": "pinout",
+ "format": "kicad_sym",
+ "content": "(kicad_symbol_lib (version 20220914) (generator sheetsdata)\n  (symbol \"TPS7A2033PYCJR_DSBGA-4\" (pin_names (offset 1.016)) (in_bom yes) (on_board yes)\n    (property \"Reference\" \"U\" (at -7.62 10.16 0) (effects (font (size 1.27 1.27)) (justify left)))\n    (property \"Value\" \"TPS7A2033PYCJR\" (at -7.62 7.62 0) (effects (font (size 1.27 1.27)) (justify left)))\n    (property \"Footprint\" \"\" (at 0 0 0) (effects (font (size 1.27 1.27)) hide))\n    (property \"Datasheet\" \"\" (at 0 0 0) (effects (font (size 1.27 1.27)) hide))\n    (property \"ki_description\" \"LDO Voltage Regulators 300-mA ultra-low-noi se low-IQ low-dropo\" (at 0 0 0) (effects (font (size 1.27 1.27)) hide))\n    (property \"Manufacturer\" \"Texas Instruments\" (at 0 0 0) (effects (font (size 1.27 1.27)) hide))\n    (property \"Package\" \"DSBGA-4 (ordering table TPS7A2033PYCJR, p.45)\" (at 0 0 0) (effects (font (size 1.27 1.27)) hide))\n    (property \"Pinout source\" \"Texas Instruments, TPS7A2033PYCJR datasheet p.3, Pinout\" (at 0 0 0) (effects (font (size 1.27 1.27)) hide))\n    (symbol \"TPS7A2033PYCJR_DSBGA-4_0_1\"\n      (rectangle (start -7.62 5.08) (end 7.62 -7.62)\n        (stroke (width 0.254) (type default)) (fill (type background))))\n    (symbol \"TPS7A2033PYCJR_DSBGA-4_1_1\"\n      (pin input line (at -10.16 2.54 0) (length 2.54) (name \"EN\" (effects (font (size 1.27 1.27)))) (number \"B1\" (effects (font (size 1.27 1.27)))))\n      (pin input line (at -10.16 0 0) (length 2.54) (name \"IN\" (effects (font (size 1.27 1.27)))) (number \"A1\" (effects (font (size 1.27 1.27)))))\n      (pin power_out line (at 10.16 2.54 180) (length 2.54) (name \"OUT\" (effects (font (size 1.27 1.27)))) (number \"A2\" (effects (font (size 1.27 1.27)))))\n      (pin power_in line (at 0 -10.16 90) (length 2.54) (name \"GND\" (effects (font (size 1.27 1.27)))) (number \"B2\" (effects (font (size 1.27 1.27)))))\n    )\n  )\n)\n",
+ "file_name": "TPS7A2033PYCJR_DSBGA-4.kicad_sym",
+ "package": "DSBGA-4",
+ "package_source": "ordering table TPS7A2033PYCJR, p.45",
+ "pins_total": 4,
+ "pins_without_type": 0,
+ "footprint": null,
+ "page_start": 3,
+ "page_end": 3,
+ "citation": "TPS7A2033PYCJR datasheet p.3, Pinout",
+ "notes": [
+  "No footprint is filled in: the package name (DSBGA-4) does not state the body size and pitch KiCad's footprints are named by."
+ ],
+ "hint": "Save content unchanged as file_name and add it under Preferences > Manage Symbol Libraries (KiCad 7 or later).",
+ "_meta": {
+  "tool": "read_datasheet",
+  "request_id": "00000000000000000000000000000000",
+  "cost_cents": 0,
+  "status_code": 200,
+  "duration_ms": 900
+ }
+}

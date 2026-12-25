@@ -1,0 +1,14 @@
+{
+ "error": "No symbol: The datasheet we hold for LM358 is by Texas Instruments, and we list the part under onsemi. Pin numbers can differ between makers, even for the same package.",
+ "error_type": "symbol_refused",
+ "retriable": false,
+ "reason": "another_makers",
+ "hint": "Read section='pinout' and check it against the datasheet of the part you use.",
+ "_meta": {
+  "tool": "read_datasheet",
+  "request_id": "00000000000000000000000000000000",
+  "cost_cents": 0,
+  "status_code": 422,
+  "duration_ms": 900
+ }
+}

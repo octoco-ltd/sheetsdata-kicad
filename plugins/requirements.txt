@@ -1,0 +1,1 @@
+# Nothing but what KiCad brings along: its Python and its wxPython.

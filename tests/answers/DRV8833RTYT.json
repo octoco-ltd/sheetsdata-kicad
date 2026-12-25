@@ -1,0 +1,35 @@
+{
+ "part_number": "DRV8833RTYT",
+ "manufacturer": "Texas Instruments",
+ "document_type": "datasheet",
+ "document_id": "dc4583de-1f62-4795-9dce-cfc388da3ae5",
+ "component_id": "04e323a9-c384-44d8-9b20-487b6baedc3d",
+ "matched_requested_part": true,
+ "document_scope": "family",
+ "section": "pinout",
+ "format": "kicad_sym",
+ "content": "(kicad_symbol_lib (version 20220914) (generator sheetsdata)\n  (symbol \"DRV8833RTYT_QFN-16\" (pin_names (offset 1.016)) (in_bom yes) (on_board yes)\n    (property \"Reference\" \"U\" (at -10.16 17.78 0) (effects (font (size 1.27 1.27)) (justify left)))\n    (property \"Value\" \"DRV8833RTYT\" (at -10.16 15.24 0) (effects (font (size 1.27 1.27)) (justify left)))\n    (property \"Footprint\" \"\" (at 0 0 0) (effects (font (size 1.27 1.27)) hide))\n    (property \"Datasheet\" \"\" (at 0 0 0) (effects (font (size 1.27 1.27)) hide))\n    (property \"ki_description\" \"\" (at 0 0 0) (effects (font (size 1.27 1.27)) hide))\n    (property \"Manufacturer\" \"Texas Instruments\" (at 0 0 0) (effects (font (size 1.27 1.27)) hide))\n    (property \"Package\" \"QFN-16 (ordering table DRV8833RTYR, p.18)\" (at 0 0 0) (effects (font (size 1.27 1.27)) hide))\n    (property \"Pinout source\" \"Texas Instruments, DRV8833RTYT datasheet pp.3-4, Pinout\" (at 0 0 0) (effects (font (size 1.27 1.27)) hide))\n    (symbol \"DRV8833RTYT_QFN-16_0_1\"\n      (rectangle (start -10.16 12.7) (end 10.16 -15.24)\n        (stroke (width 0.254) (type default)) (fill (type background))))\n    (symbol \"DRV8833RTYT_QFN-16_1_1\"\n      (pin input line (at -12.7 10.16 0) (length 2.54) (name \"BIN1\" (effects (font (size 1.27 1.27)))) (number \"7\" (effects (font (size 1.27 1.27)))))\n      (pin input line (at -12.7 7.62 0) (length 2.54) (name \"BIN2\" (effects (font (size 1.27 1.27)))) (number \"8\" (effects (font (size 1.27 1.27)))))\n      (pin input line (at -12.7 5.08 0) (length 2.54) (name \"AIN2\" (effects (font (size 1.27 1.27)))) (number \"13\" (effects (font (size 1.27 1.27)))))\n      (pin input line (at -12.7 2.54 0) (length 2.54) (name \"AIN1\" (effects (font (size 1.27 1.27)))) (number \"14\" (effects (font (size 1.27 1.27)))))\n      (pin input line (at -12.7 0 0) (length 2.54) (name \"nSLEEP\" (effects (font (size 1.27 1.27)))) (number \"15\" (effects (font (size 1.27 1.27)))))\n      (pin bidirectional line (at -12.7 -2.54 0) (length 2.54) (name \"AISEN\" (effects (font (size 1.27 1.27)))) (number \"1\" (effects (font (size 1.27 1.27)))))\n      (pin bidirectional line (at -12.7 -5.08 0) (length 2.54) (name \"BISEN\" (effects (font (size 1.27 1.27)))) (number \"4\" (effects (font (size 1.27 1.27)))))\n      (pin bidirectional line (at -12.7 -7.62 0) (length 2.54) (name \"VCP\" (effects (font (size 1.27 1.27)))) (number \"9\" (effects (font (size 1.27 1.27)))))\n      (pin output line (at 12.7 10.16 180) (length 2.54) (name \"AOUT2\" (effects (font (size 1.27 1.27)))) (number \"2\" (effects (font (size 1.27 1.27)))))\n      (pin output line (at 12.7 7.62 180) (length 2.54) (name \"BOUT2\" (effects (font (size 1.27 1.27)))) (number \"3\" (effects (font (size 1.27 1.27)))))\n      (pin output line (at 12.7 5.08 180) (length 2.54) (name \"BOUT1\" (effects (font (size 1.27 1.27)))) (number \"5\" (effects (font (size 1.27 1.27)))))\n      (pin open_collector line (at 12.7 2.54 180) (length 2.54) (name \"nFAULT\" (effects (font (size 1.27 1.27)))) (number \"6\" (effects (font (size 1.27 1.27)))))\n      (pin output line (at 12.7 0 180) (length 2.54) (name \"AOUT1\" (effects (font (size 1.27 1.27)))) (number \"16\" (effects (font (size 1.27 1.27)))))\n      (pin passive line (at 12.7 -2.54 180) (length 2.54) (name \"VM\" (effects (font (size 1.27 1.27)))) (number \"10\" (effects (font (size 1.27 1.27)))))\n      (pin passive line (at 12.7 -5.08 180) (length 2.54) (name \"VINT\" (effects (font (size 1.27 1.27)))) (number \"12\" (effects (font (size 1.27 1.27)))))\n      (pin power_in line (at 0 -17.78 90) (length 2.54) (name \"GND\" (effects (font (size 1.27 1.27)))) (number \"11\" (effects (font (size 1.27 1.27)))))\n      (pin passive line (at 2.54 -17.78 90) (length 2.54) (name \"EP\" (effects (font (size 1.27 1.27)))) (number \"EP\" (effects (font (size 1.27 1.27)))))\n    )\n  )\n)\n",
+ "file_name": "DRV8833RTYT_QFN-16.kicad_sym",
+ "package": "QFN-16",
+ "package_source": "ordering table DRV8833RTYR, p.18",
+ "pins_total": 17,
+ "pins_without_type": 3,
+ "footprint": null,
+ "page_start": 3,
+ "page_end": 4,
+ "citation": "DRV8833RTYT datasheet pp.3-4, Pinout",
+ "notes": [
+  "The datasheet connects the exposed pad to GND (p.3): 'Both the GND pin and device PowerPAD must be connected to ground. |'.",
+  "3 of 17 pins have the electrical type 'passive', because neither the datasheet's type column nor the pin's name settles it: 12, 10, EP. KiCad's rule check says less about those.",
+  "The datasheet gives the exposed pad no number, so the symbol's pin is called EP. KiCad's own footprints number it 17: make the two the same before layout.",
+  "No footprint is filled in: the package name (QFN-16) does not state the body size and pitch KiCad's footprints are named by."
+ ],
+ "hint": "Save content unchanged as file_name and add it under Preferences > Manage Symbol Libraries (KiCad 7 or later).",
+ "_meta": {
+  "tool": "read_datasheet",
+  "request_id": "00000000000000000000000000000000",
+  "cost_cents": 0,
+  "status_code": 200,
+  "duration_ms": 900
+ }
+}

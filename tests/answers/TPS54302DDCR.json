@@ -1,0 +1,29 @@
+{
+ "part_number": "TPS54302DDCR",
+ "manufacturer": "Texas Instruments",
+ "document_type": "datasheet",
+ "document_id": "b05735c4-9059-4a86-85d1-e77ef48509ca",
+ "component_id": "2a17961a-4d7c-4f2e-85b9-9ce949b996e2",
+ "matched_requested_part": true,
+ "section": "pinout",
+ "format": "kicad_sym",
+ "content": "(kicad_symbol_lib (version 20220914) (generator sheetsdata)\n  (symbol \"TPS54302DDCR_TSOT-23-6\" (pin_names (offset 1.016)) (in_bom yes) (on_board yes)\n    (property \"Reference\" \"U\" (at 2.54 15.24 0) (effects (font (size 1.27 1.27)) (justify left)))\n    (property \"Value\" \"TPS54302DDCR\" (at 2.54 12.7 0) (effects (font (size 1.27 1.27)) (justify left)))\n    (property \"Footprint\" \"Package_TO_SOT_SMD:TSOT-23-6\" (at 0 0 0) (effects (font (size 1.27 1.27)) hide))\n    (property \"Datasheet\" \"\" (at 0 0 0) (effects (font (size 1.27 1.27)) hide))\n    (property \"ki_description\" \"IC REG BUCK ADJ 3A SOT23\" (at 0 0 0) (effects (font (size 1.27 1.27)) hide))\n    (property \"Manufacturer\" \"Texas Instruments\" (at 0 0 0) (effects (font (size 1.27 1.27)) hide))\n    (property \"Package\" \"TSOT-23-6 (2.9x2.8 mm) (ordering table TPS54302DDCR, p.25)\" (at 0 0 0) (effects (font (size 1.27 1.27)) hide))\n    (property \"Pinout source\" \"Texas Instruments, TPS54302DDCR datasheet p.3, Pinout\" (at 0 0 0) (effects (font (size 1.27 1.27)) hide))\n    (symbol \"TPS54302DDCR_TSOT-23-6_0_1\"\n      (rectangle (start -7.62 10.16) (end 7.62 -7.62)\n        (stroke (width 0.254) (type default)) (fill (type background))))\n    (symbol \"TPS54302DDCR_TSOT-23-6_1_1\"\n      (pin input line (at -10.16 2.54 0) (length 2.54) (name \"FB\" (effects (font (size 1.27 1.27)))) (number \"4\" (effects (font (size 1.27 1.27)))))\n      (pin input line (at -10.16 0 0) (length 2.54) (name \"EN\" (effects (font (size 1.27 1.27)))) (number \"5\" (effects (font (size 1.27 1.27)))))\n      (pin output line (at 10.16 2.54 180) (length 2.54) (name \"SW\" (effects (font (size 1.27 1.27)))) (number \"2\" (effects (font (size 1.27 1.27)))))\n      (pin output line (at 10.16 0 180) (length 2.54) (name \"BOOT\" (effects (font (size 1.27 1.27)))) (number \"6\" (effects (font (size 1.27 1.27)))))\n      (pin power_in line (at 0 12.7 270) (length 2.54) (name \"VIN\" (effects (font (size 1.27 1.27)))) (number \"3\" (effects (font (size 1.27 1.27)))))\n      (pin power_in line (at 0 -10.16 90) (length 2.54) (name \"GND\" (effects (font (size 1.27 1.27)))) (number \"1\" (effects (font (size 1.27 1.27)))))\n    )\n  )\n)\n",
+ "file_name": "TPS54302DDCR_TSOT-23-6.kicad_sym",
+ "package": "TSOT-23-6 (2.9x2.8 mm)",
+ "package_source": "ordering table TPS54302DDCR, p.25",
+ "pins_total": 6,
+ "pins_without_type": 0,
+ "footprint": "Package_TO_SOT_SMD:TSOT-23-6",
+ "page_start": 3,
+ "page_end": 3,
+ "citation": "TPS54302DDCR datasheet p.3, Pinout",
+ "notes": [],
+ "hint": "Save content unchanged as file_name and add it under Preferences > Manage Symbol Libraries (KiCad 7 or later).",
+ "_meta": {
+  "tool": "read_datasheet",
+  "request_id": "00000000000000000000000000000000",
+  "cost_cents": 0,
+  "status_code": 200,
+  "duration_ms": 900
+ }
+}

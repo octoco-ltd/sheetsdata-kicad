@@ -1,0 +1,22 @@
+{
+  "$schema": "https://go.kicad.org/api/schemas/v1",
+  "identifier": "com.sheetsdata.kicad",
+  "name": "SheetsData",
+  "description": "A part's schematic symbol from its maker's own datasheet, with the page it was read from.",
+  "runtime": {
+    "type": "python",
+    "min_version": "3.9"
+  },
+  "actions": [
+    {
+      "identifier": "find-symbol",
+      "name": "Symbol from the datasheet",
+      "description": "Find a part by its order number and add its symbol to one of your libraries",
+      "show-button": true,
+      "scopes": ["schematic", "pcb"],
+      "entrypoint": "main.py",
+      "icons-light": ["icons/light-24.png", "icons/light-48.png"],
+      "icons-dark": ["icons/dark-24.png", "icons/dark-48.png"]
+    }
+  ]
+}
