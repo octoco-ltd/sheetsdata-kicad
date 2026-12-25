@@ -13,8 +13,10 @@ a refusal costs a minute.
 ## Use it
 
 1. Install the package in KiCad's Plugin and Content Manager (*Install from
-   File...*). KiCad 9 or later; it asks once to switch its API on.
-2. Press the green chip in the toolbar of the schematic or the PCB editor.
+   File...*) and say yes when KiCad asks to switch its API on. Then restart
+   KiCad once: it prepares new plugins when it starts, which takes a minute.
+2. Press the green chip at the right end of the toolbar of the schematic or the
+   PCB editor. In a narrow window it is behind the small arrow there.
 3. Type the order number, look at the pins, choose a library, press *Add symbol*.
 
 It offers this project's libraries, your own global ones, and a new library
@@ -43,7 +45,8 @@ readable by you alone, and is never printed or logged.
 ## Work on it
 
 It needs nothing that KiCad does not bring along: its Python (3.9 on a Mac) and
-its wxPython. On Linux that is the package `python3-wxgtk4.0`.
+its wxPython. On Debian and Ubuntu those are the packages `python3-wxgtk4.0`
+and `python3-venv`, which KiCad needs for any plugin of this kind.
 
     python3 -m unittest discover tests      # the tests, with any Python 3.9+
     python3 tools/build.py                  # the package, in dist/

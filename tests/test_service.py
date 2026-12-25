@@ -155,9 +155,9 @@ class Keys(unittest.TestCase):
 class Pins(unittest.TestCase):
     def test_balls_and_numbers_in_their_order(self):
         text = "(kicad_symbol_lib (symbol \"X\" (symbol \"X_1_1\"" + "".join(
-            f'(pin passive line (name "P") (number "{n}"))' for n in ("B1", "A10", "A2", "10", "9")
+            f'(pin passive line (name "P") (number "{n}"))' for n in ("AA1", "EP", "B1", "A10", "A2", "10", "9")
         ) + ")))"
-        self.assertEqual([p.number for p in pins_of(text)], ["A2", "A10", "B1", "9", "10"])
+        self.assertEqual([p.number for p in pins_of(text)], ["9", "10", "A2", "A10", "B1", "AA1", "EP"])
 
 
 if __name__ == "__main__":

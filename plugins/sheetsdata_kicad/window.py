@@ -80,9 +80,7 @@ class Window(wx.Dialog):  # type: ignore[misc]
         font = self.title.GetFont()
         self.title.SetFont(font.Bold().Scaled(1.15))
         whole.Add(self.title, 0, wx.EXPAND | wx.LEFT | wx.RIGHT, gap)
-        self.about = wx.TextCtrl(
-            self, style=wx.TE_MULTILINE | wx.TE_READONLY | wx.TE_NO_VSCROLL | wx.BORDER_NONE
-        )
+        self.about = wx.TextCtrl(self, style=wx.TE_MULTILINE | wx.TE_READONLY | wx.BORDER_NONE)
         self.about.SetBackgroundColour(self.GetBackgroundColour())
         self.about.SetMinSize(self.FromDIP(wx.Size(-1, 210)))
         whole.Add(self.about, 2, wx.EXPAND | wx.ALL, gap)

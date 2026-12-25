@@ -95,7 +95,9 @@ def ask(
     result = _called(part, clean_key(key), _checked_endpoint(endpoint), kicad, timeout)
     if result.get("error") or result.get("error_type"):
         raise Refusal(
-            _sentence(result.get("error") or "The service answered with an error."),
+            _sentence(result.get("error") or "The service answered with an error.").removeprefix(
+                "No symbol: "
+            ),
             _sentence(result.get("hint")),
         )
     if not isinstance(result.get("content"), str) or result.get("format") != "kicad_sym":
@@ -122,8 +124,11 @@ def pins_of(symbol: str) -> Tuple[Pin, ...]:
 
 
 def _in_order(number: str) -> Tuple[Any, ...]:
+    """1, 2, 10, A1, A2, A10, EP."""
     pieces = re.findall(r"\d+|\D+", number)
-    return tuple((piece.isdigit(), int(piece) if piece.isdigit() else piece) for piece in pieces)
+    ball = len(pieces) == 2 and pieces[1].isdigit()
+    group = 0 if number.isdigit() else 1 if ball else 2
+    return group, [(0, int(p), "") if p.isdigit() else (1, len(p), p) for p in pieces]
 
 
 # ---------------------------------------------------------------------------
