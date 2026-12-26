@@ -13,7 +13,7 @@ HERE = Path(__file__).resolve().parent
 sys.path[:0] = [str(HERE), str(HERE.parent / "plugins")]
 
 import replay
-from sheetsdata_kicad import service
+from sheetsdata_kicad import VERSION, service
 from sheetsdata_kicad.service import Refusal, ask, clean_key, pins_of
 
 GIVEN = "TPS54302DDCR"
@@ -52,7 +52,7 @@ class Service(unittest.TestCase):
         headers, body = self.server.asked[0]
         self.assertEqual(body["params"], {"name": "read_datasheet", "arguments": {
             "part_number": GIVEN, "section": "pinout", "format": "kicad_sym"}})
-        self.assertEqual(headers["User-Agent"], "SheetsData-KiCad/0.1.0 KiCad/10.0")
+        self.assertEqual(headers["User-Agent"], f"SheetsData-KiCad/{VERSION} KiCad/10.0")
         self.assertNotIn("Authorization", headers)
         self.assertEqual({h.lower() for h in headers} - {"accept-encoding", "content-length",
                                                          "connection", "host"},

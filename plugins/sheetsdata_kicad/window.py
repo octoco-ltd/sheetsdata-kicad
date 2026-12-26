@@ -190,7 +190,7 @@ class Window(wx.Dialog):  # type: ignore[misc]
         lines = [refusal.why, *said]
         if good:
             lines.append(f"To place it: press A in the schematic editor and type {name}.")
-        title = f"{part}: KiCad's own {name} fits" if good else f"No symbol for {part}"
+        title = f"{part}: KiCad's own {name} agrees" if good else f"No symbol for {part}"
         self._show_nothing("\n\n".join(filter(None, lines)), title)
         self._list(own.pins)
         if good:

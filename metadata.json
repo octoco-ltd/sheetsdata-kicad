@@ -2,7 +2,7 @@
   "$schema": "https://go.kicad.org/pcm/schemas/v2",
   "name": "SheetsData: symbols from the datasheet",
   "description": "Type an order number and add its schematic symbol, made from the maker's own pin table, with the datasheet page in it.",
-  "description_full": "Type a part's order number. The plugin shows the part, its package, whose datasheet the pins come from and on which page, and the pins themselves. One button adds the symbol to a library you choose: one of this project's, one of your own, or a new one.\n\nA symbol is only given when the datasheet settles every pin of that very package. When it does not, you see why, and what to do instead: which order number to ask for, or which page to look at.\n\nIt needs an internet connection. The part number is sent to sheetsdata.com, together with the plugin's and KiCad's version, and your key if you have one. Nothing of your project is sent. A few lookups a day work without an account; with a free key there are more.\n\nThe plugin adds to the library you choose and changes nothing else in it. It never replaces a symbol, and keeps a copy of the file as it was.\n\nAfter installing it, restart KiCad once.",
+  "description_full": "Type a part's order number. The plugin shows the part, its package, whose datasheet the pins come from and on which page, and the pins themselves. One button adds the symbol to a library you choose: one of this project's, one of your own, or a new one.\n\nA symbol is only given when the datasheet settles every pin of that very package. When it does not, you see why, and what to do instead: which order number to ask for, or which page to look at. Where KiCad's own library has that very part, you see whether its pins agree with the datasheet, and whether the copy in your KiCad has those pins too.\n\nIt needs an internet connection. The part number is sent to sheetsdata.com, together with the plugin's and KiCad's version, and your key if you have one. Nothing of your project is sent. A few lookups a day work without an account; with a free key there are more.\n\nThe plugin adds to the library you choose and changes nothing else in it. It never replaces a symbol, and keeps a copy of the file as it was.\n\nAfter installing it, restart KiCad once.",
   "identifier": "com.sheetsdata.kicad",
   "type": "plugin",
   "author": {
@@ -19,7 +19,7 @@
   "tags": ["symbols", "datasheet", "pinout", "library", "components"],
   "versions": [
     {
-      "version": "0.1.0",
+      "version": "0.2.0",
       "status": "testing",
       "kicad_version": "9.0",
       "runtime": "ipc"
