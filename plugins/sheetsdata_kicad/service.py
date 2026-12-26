@@ -98,7 +98,7 @@ def ask(
             _sentence(result.get("error") or "The service answered with an error.").removeprefix(
                 "No symbol: "
             ),
-            _sentence(result.get("hint")),
+            _advice(result.get("hint")),
         )
     if not isinstance(result.get("content"), str) or result.get("format") != "kicad_sym":
         raise _without_symbol(part, result)
@@ -288,7 +288,7 @@ def _without_symbol(part: str, result: Mapping[str, Any]) -> Refusal:
         )
     return Refusal(
         _sentence(result.get("message") or f"There is no symbol for {part}."),
-        _sentence(result.get("hint")),
+        _advice(result.get("hint")),
     )
 
 
@@ -341,6 +341,28 @@ def _fields(symbol: str) -> Dict[str, str]:
 
 def _letters(number: str) -> str:
     return re.sub(r"[^A-Z0-9]", "", number.upper())
+
+
+#: The service speaks to programs, which are told of its other tools. Someone in
+#: KiCad has the datasheet instead.
+_FOR_PROGRAMS = (
+    (r"[^.]*\banalyze_image\b[^.]*\.", " Take the pins from the drawing in the datasheet."),
+    (r"\bUpload the part's own datasheet with request_datasheet_upload\b",
+     "Look for the part's own datasheet at its maker"),
+    (r"\bRead(?: the pins with)? section='pinout'(?: now)?", "Look at the pins in the datasheet"),
+    (r"\bread(?: the pins with)? section='pinout'(?: now)?", "look at the pins in the datasheet"),
+)
+#: What is left of a tool's name or its argument.
+_A_TOOL = re.compile(r"\b[a-z]+(?:_[a-z]+)+\b|\b\w+=['\"]")
+
+
+def _advice(text: Any) -> str:
+    """What to do instead, for a person: without the names of the service's tools."""
+    plain = _sentence(text)
+    for pattern, words in _FOR_PROGRAMS:
+        plain = re.sub(pattern, words, plain)
+    kept = [s for s in re.split(r"(?<=[.!?]) +", plain.strip()) if not _A_TOOL.search(s)]
+    return " ".join(kept) or ("Look at the pins in the datasheet." if plain else "")
 
 
 def _sentence(text: Any) -> str:

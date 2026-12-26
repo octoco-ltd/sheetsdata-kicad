@@ -68,6 +68,28 @@ class Service(unittest.TestCase):
         self.assertIn("more than one package", refusal.why)
         self.assertIn("order number", refusal.instead)
 
+    def test_advice_for_programs_is_put_for_a_person(self):
+        """CD74HCT237E's refusal, live on 26 December 2026, and others the service gives."""
+        cases = {
+            "Read section='pinout': it gives the drawing, which analyze_image can read. Check the "
+            "pins on it before you draw the symbol.":
+                "Take the pins from the drawing in the datasheet. Check the pins on it before you "
+                "draw the symbol.",
+            "Ask for the part number as the datasheet prints it, or read section='pinout' and "
+            "check that it is your part's.":
+                "Ask for the part number as the datasheet prints it, or look at the pins in the "
+                "datasheet and check that it is your part's.",
+            "Upload the part's own datasheet with request_datasheet_upload.":
+                "Look for the part's own datasheet at its maker.",
+            "Poll check_extraction_status. Then ask again.": "Then ask again.",
+            "Call read_datasheet(section='pinout').": "Look at the pins in the datasheet.",
+            "Ask again with the order number of the one you use.":
+                "Ask again with the order number of the one you use.",
+            "": "",
+        }
+        for said, shown in cases.items():
+            self.assertEqual(service._advice(said), shown)
+
     def test_no_free_calls_left(self):
         self.server.left = 1
         self.assertEqual(self.ask(GIVEN).left, 0)
