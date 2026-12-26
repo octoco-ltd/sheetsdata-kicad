@@ -10,14 +10,34 @@ package. When it does not, the window says why, and what to do instead: which
 order number to ask for, or which page to look at. A wrong symbol costs a board,
 a refusal costs a minute.
 
+## Install it
+
+In KiCad 10, or KiCad 9.0.1 or later:
+
+1. Open the *Plugin and Content Manager*, press *Manage...*, then the plus, and
+   paste this address:
+
+       https://sheetsdata.com/kicad/repository.json
+
+   Press *OK* and *Save*. That window is small, so the new line can be out of
+   sight below the first one.
+2. Choose *SheetsData* in the list at the top, press *Install*, then *Apply
+   Pending Changes*. Say yes when KiCad asks to enable its API.
+3. Restart KiCad once: it prepares new plugins when it starts, which takes a
+   minute.
+
+KiCad then finds new versions by itself and offers them in the same window.
+
+Without the address: download the zip of the
+[latest release](https://github.com/octoco-ltd/sheetsdata-kicad/releases/latest)
+and choose *Install from File...* in that window. KiCad can't tell you about new
+versions then.
+
 ## Use it
 
-1. Install the package in KiCad's Plugin and Content Manager (*Install from
-   File...*) and say yes when KiCad asks to switch its API on. Then restart
-   KiCad once: it prepares new plugins when it starts, which takes a minute.
-2. Press the green chip at the right end of the toolbar of the schematic or the
+1. Press the green chip at the right end of the toolbar of the schematic or the
    PCB editor. In a narrow window it is behind the small arrow there.
-3. Type the order number, look at the pins, choose a library, press *Add symbol*.
+2. Type the order number, look at the pins, choose a library, press *Add symbol*.
 
 It offers this project's libraries, your own global ones, and a new library
 called `SheetsData` for either. KiCad reads its list of libraries when a project
@@ -53,5 +73,15 @@ and `python3-venv`, which KiCad needs for any plugin of this kind.
 
 `SHEETSDATA_KICAD_URL` points it at another server, such as `tests/replay.py`,
 which answers with recorded symbols and refusals.
+
+A new version is released by hand: raise the version in `metadata.json` and
+`plugins/sheetsdata_kicad/__init__.py`, build, make the GitHub release `vX.Y.Z`
+with the zip from `dist/`, then
+
+    python3 tools/repository.py FOLDER dist/com.sheetsdata.kicad-X.Y.Z.zip
+
+FOLDER holds the files that <https://sheetsdata.com/kicad/repository.json> and
+its neighbours are served from. The script fetches the released zip and stops
+unless it is the very same file.
 
 MIT licence.
