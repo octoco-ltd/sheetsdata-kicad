@@ -21,7 +21,7 @@ from urllib.parse import urlsplit
 from . import VERSION
 from .sexpr import FormatError, parse
 
-__all__ = ["KEYS_PAGE", "Answer", "Pin", "Refusal", "ask", "clean_key", "pins_of"]
+__all__ = ["KEYS_PAGE", "Answer", "Pin", "Refusal", "Suggested", "ask", "clean_key", "pins_of"]
 
 ENDPOINT = "https://mcp.sheetsdata.com/mcp"
 KEYS_PAGE = "https://sheetsdata.com/dashboard/keys"
@@ -59,15 +59,39 @@ class Answer:
     left: Optional[int] = None
 
 
+@dataclass(frozen=True)
+class Suggested:
+    """KiCad's own symbol for a part that SheetsData makes none for."""
+
+    #: "MCU_ST_STM32F1:STM32F103C8Tx"
+    symbol: str
+    footprint: str
+    #: "agrees", "differs" or "not_compared": its pins and the datasheet's.
+    verdict: str
+    #: The release that was compared: "KiCad 10.0.9".
+    release: str
+    #: One value for the pins that were compared.
+    pins: str
+
+
 class Refusal(Exception):
     """No symbol: why, and what to do instead. Never holds the key."""
 
-    def __init__(self, why: str, instead: str = "", *, settings: bool = False) -> None:
+    def __init__(
+        self,
+        why: str,
+        instead: str = "",
+        *,
+        settings: bool = False,
+        library: Optional[Suggested] = None,
+    ) -> None:
         super().__init__(why)
         self.why = why
         self.instead = instead
         #: The key in the settings is what to look at.
         self.settings = settings
+        #: KiCad's own symbol, if the service named it.
+        self.library = library
 
 
 def clean_key(text: str) -> str:
@@ -99,6 +123,7 @@ def ask(
                 "No symbol: "
             ),
             _advice(result.get("hint")),
+            library=_suggested(result.get("kicad_library")),
         )
     if not isinstance(result.get("content"), str) or result.get("format") != "kicad_sym":
         raise _without_symbol(part, result)
@@ -354,6 +379,14 @@ _FOR_PROGRAMS = (
 )
 #: What is left of a tool's name or its argument.
 _A_TOOL = re.compile(r"\b[a-z]+(?:_[a-z]+)+\b|\b\w+=['\"]")
+
+
+def _suggested(said: Any) -> Optional[Suggested]:
+    if not isinstance(said, dict):
+        return None
+    fields = [str(said.get(k) or "") for k in ("symbol", "footprint", "verdict", "library", "pins")]
+    whole = fields[0] and fields[4] and fields[2] in ("agrees", "differs", "not_compared")
+    return Suggested(*fields) if whole else None
 
 
 def _advice(text: Any) -> str:

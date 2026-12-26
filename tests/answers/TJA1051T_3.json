@@ -1,0 +1,14 @@
+{
+ "error": "No symbol: The datasheet gives one pin more than one name: pin 5 is n.c. and EN. That can be a second function, or another version of the part.",
+ "error_type": "symbol_refused",
+ "retriable": false,
+ "reason": "two_names",
+ "hint": "KiCad's own library has Interface_CAN_LIN:TJA1051T-3, footprint Package_SO:SOIC-8_3.9x4.9mm_P1.27mm. Its numbers were compared with the datasheet (p.4), and this is open: pin 5 is VIO in KiCad and n.c. / EN / VIO in the datasheet. Check it before you use it. Or: Read section='pinout' and pick the names for your part yourself.",
+ "kicad_library": {
+  "symbol": "Interface_CAN_LIN:TJA1051T-3",
+  "footprint": "Package_SO:SOIC-8_3.9x4.9mm_P1.27mm",
+  "verdict": "not_compared",
+  "library": "KiCad 10.0.9",
+  "pins": "88afb2943c1ed66d"
+ }
+}

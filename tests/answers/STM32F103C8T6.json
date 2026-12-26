@@ -1,0 +1,14 @@
+{
+ "error": "No symbol: The datasheet gives one pin more than one name: pin 5 is OSC_IN and PD0. That can be a second function, or another version of the part.",
+ "error_type": "symbol_refused",
+ "retriable": false,
+ "reason": "two_names",
+ "hint": "KiCad's own library has MCU_ST_STM32F1:STM32F103C8Tx, footprint Package_QFP:LQFP-48_7x7mm_P0.5mm. All its 48 pins agree with the datasheet (p.20).",
+ "kicad_library": {
+  "symbol": "MCU_ST_STM32F1:STM32F103C8Tx",
+  "footprint": "Package_QFP:LQFP-48_7x7mm_P0.5mm",
+  "verdict": "agrees",
+  "library": "KiCad 10.0.9",
+  "pins": "1c09d05d356c48d9"
+ }
+}

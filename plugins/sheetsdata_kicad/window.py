@@ -2,13 +2,14 @@
 
 from __future__ import annotations
 
+import os
 import threading
 import webbrowser
-from typing import Callable, Mapping, Optional
+from typing import Callable, Iterable, Optional
 
 import wx
 
-from . import service, settings
+from . import installed, service, settings
 from .libraries import Library, LibraryError, Places, add_symbol
 
 __all__ = ["Window"]
@@ -25,6 +26,15 @@ _KINDS = {
     "no_connect": "not connected",
     "passive": "not settled (passive)",
     "unspecified": "not settled",
+}
+#: What this KiCad's own copy of a symbol is to the one that was compared.
+_OWN_COPY = {
+    installed.SAME: "Your KiCad's copy has the very pins that were looked at ({release}).",
+    installed.OTHER: (
+        "Careful: your KiCad has a symbol {name}, and its pins are not those of {release}, which "
+        "SheetsData looked at. They are below: check each of them before you use it."
+    ),
+    installed.ABSENT: "Your KiCad does not have this symbol. It is in {release}.",
 }
 _FREE = (
     "Without a key you have a few free lookups a day. Your part number is sent to "
@@ -52,6 +62,8 @@ class Window(wx.Dialog):  # type: ignore[misc]
         self._kicad = kicad
         self._answer: Optional[service.Answer] = None
         self._asked = 0
+        #: KiCad's own symbol on show, for the clipboard.
+        self._name = ""
         self._build()
         self._show_nothing(_FREE if not kept.key else "Type the maker's order number.")
         self.SetMinSize(self.FromDIP(wx.Size(560, 520)))
@@ -146,6 +158,8 @@ class Window(wx.Dialog):  # type: ignore[misc]
             outcome = self._ask(part, self._settings.key, kicad=self._kicad)
         except service.Refusal as refusal:
             outcome = refusal
+            if refusal.library is not None:
+                outcome = (refusal, installed.look_up(refusal.library, os.environ))
         except Exception as exc:  # the window must not stay on "Looking up"
             outcome = service.Refusal(f"Something went wrong here ({type(exc).__name__}).")
         wx.CallAfter(self._found, part, turn, outcome)
@@ -156,13 +170,39 @@ class Window(wx.Dialog):  # type: ignore[misc]
         self.find.Enable()
         if isinstance(outcome, service.Answer):
             self._show(outcome)
+        elif isinstance(outcome, tuple):
+            self._show_kicads(part, *outcome)
         elif isinstance(outcome, service.Refusal):
             self._show_nothing(
                 "\n\n".join(filter(None, (outcome.why, outcome.instead))), f"No symbol for {part}"
             )
 
+    def _show_kicads(self, part: str, refusal: service.Refusal, own: installed.OwnCopy) -> None:
+        """KiCad's own symbol: its pins as this KiCad has them, and whether they are the
+        ones that were compared with the datasheet."""
+        library = refusal.library
+        assert library is not None
+        name = library.symbol.partition(":")[2]
+        good = library.verdict == "agrees" and own.state == installed.SAME
+        copy = _OWN_COPY[own.state].format(name=name, release=library.release)
+        # What was said of the symbol does not hold for a copy with other pins.
+        said = [copy] if own.state == installed.OTHER else [refusal.instead, copy]
+        lines = [refusal.why, *said]
+        if good:
+            lines.append(f"To place it: press A in the schematic editor and type {name}.")
+        title = f"{part}: KiCad's own {name} fits" if good else f"No symbol for {part}"
+        self._show_nothing("\n\n".join(filter(None, lines)), title)
+        self._list(own.pins)
+        if good:
+            self._name = name
+            self.add.SetLabel("Copy its name")
+            self.add.Enable()
+            self.Layout()
+
     def _show_nothing(self, text: str, title: str = "") -> None:
         self._answer = None
+        self._name = ""
+        self.add.SetLabel("Add symbol")
         self.title.SetLabel(title)
         self.about.SetValue(text)
         self.pins.DeleteAllItems()
@@ -187,14 +227,19 @@ class Window(wx.Dialog):  # type: ignore[misc]
         lines += [f"\N{BULLET} {note}" for note in answer.notes]
         self.about.SetValue("\n".join(filter(None, lines)))
         self.about.SetInsertionPoint(0)
-        self.pins.DeleteAllItems()
-        for pin in answer.pins:
-            row = self.pins.InsertItem(self.pins.GetItemCount(), pin.number)
-            self.pins.SetItem(row, 1, pin.name)
-            self.pins.SetItem(row, 2, _KINDS.get(pin.kind, pin.kind))
+        self._name = ""
+        self.add.SetLabel("Add symbol")
+        self._list(answer.pins)
         self.page.Enable(bool(answer.page_link))
         self.add.Enable(self._chosen() is not None)
         self.Layout()
+
+    def _list(self, pins: Iterable[service.Pin]) -> None:
+        self.pins.DeleteAllItems()
+        for pin in pins:
+            row = self.pins.InsertItem(self.pins.GetItemCount(), pin.number)
+            self.pins.SetItem(row, 1, pin.name)
+            self.pins.SetItem(row, 2, _KINDS.get(pin.kind, pin.kind))
 
     def _on_page(self, _event: wx.CommandEvent) -> None:
         if self._answer and self._answer.page_link:
@@ -203,6 +248,11 @@ class Window(wx.Dialog):  # type: ignore[misc]
     # -- adding -----------------------------------------------------------
 
     def _on_add(self, _event: Optional[wx.CommandEvent] = None) -> None:
+        if self._name:
+            if wx.TheClipboard.Open():
+                wx.TheClipboard.SetData(wx.TextDataObject(self._name))
+                wx.TheClipboard.Close()
+            return
         chosen = self._chosen()
         if self._answer is None or chosen is None:
             return

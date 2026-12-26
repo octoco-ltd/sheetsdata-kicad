@@ -10,6 +10,12 @@ package. When it does not, the window says why, and what to do instead: which
 order number to ask for, or which page to look at. A wrong symbol costs a board,
 a refusal costs a minute.
 
+Where there is none, the window may name KiCad's own symbol for that very part, and
+say whether its pins agree with the datasheet. It then reads the symbol in the library
+your KiCad came with: if its pins are not the ones that were compared, it warns you and
+shows them. It copies the symbol's name for you to place it; KiCad's libraries stay as
+they are.
+
 ## Install it
 
 In KiCad 10, or KiCad 9.0.1 or later:
