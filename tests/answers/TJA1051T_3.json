@@ -3,7 +3,7 @@
  "error_type": "symbol_refused",
  "retriable": false,
  "reason": "two_names",
- "hint": "KiCad's own library has Interface_CAN_LIN:TJA1051T-3, footprint Package_SO:SOIC-8_3.9x4.9mm_P1.27mm. Its numbers were compared with the datasheet (p.4), and this is open: pin 5 is VIO in KiCad and n.c. / EN / VIO in the datasheet. Check it before you use it. Or: Read section='pinout' and pick the names for your part yourself.",
+ "hint": "Not compared with the datasheet in every pin (p.4): pin 5 is VIO in KiCad and n.c. / EN / VIO in the datasheet. The other 7 agree. KiCad's own library has Interface_CAN_LIN:TJA1051T-3, footprint Package_SO:SOIC-8_3.9x4.9mm_P1.27mm. Check its pins before you use it. Or: Read section='pinout' and pick the names for your part yourself.",
  "kicad_library": {
   "symbol": "Interface_CAN_LIN:TJA1051T-3",
   "footprint": "Package_SO:SOIC-8_3.9x4.9mm_P1.27mm",
