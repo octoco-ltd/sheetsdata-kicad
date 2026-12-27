@@ -1,5 +1,10 @@
 # Changelog
 
+## 0.2.1
+
+- **SheetsData's new logo** on the toolbar button and in the Plugin and Content Manager.
+  Nothing else changes.
+
 ## 0.2.0
 
 - **KiCad's own symbol, held against the datasheet.** Where the datasheet does not settle

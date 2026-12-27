@@ -1,43 +1,35 @@
-"""Draws the icons from SheetsData's mark (512 units wide). Needs Pillow; run it only to
-change them: python tools/icons.py"""
+"""Makes the icons from SheetsData's mark, tools/sheetsdata-mark.svg, which is a copy of
+the brand's own file: take a new copy, never draw or edit the mark here. Needs resvg-py and
+Pillow; run it only to change them: python tools/icons.py"""
 
+import io
 from pathlib import Path
 
-from PIL import Image, ImageDraw
+import resvg_py
+from PIL import Image
 
 ROOT = Path(__file__).resolve().parents[1]
-GREEN = (16, 185, 129, 255)
-WHITE = (255, 255, 255, 235)
-PINS = [(152, 40, 32, 64), (240, 40, 32, 64), (328, 40, 32, 64), (152, 408, 32, 64),
-        (240, 408, 32, 64), (328, 408, 32, 64), (40, 152, 64, 32), (40, 240, 64, 32),
-        (40, 328, 64, 32), (408, 152, 64, 32), (408, 240, 64, 32), (408, 328, 64, 32)]
-LINES = [(160, 216, 192, 28), (160, 272, 144, 28), (160, 328, 168, 28)]
+MARK = (Path(__file__).parent / "sheetsdata-mark.svg").read_text()
+#: Each icon's size and the mark's in it. On the toolbar it leaves about a twelfth free on
+#: every side, as KiCad's own icons do; in the Plugin and Content Manager a sixteenth.
+SIZES = {24: 20, 48: 40, 64: 56}
 
 
-def drawn(size: int, green=GREEN) -> Image.Image:
-    scale = 8  # drawn large, then made small, for smooth edges
-    image = Image.new("RGBA", (size * scale, size * scale), (0, 0, 0, 0))
-    draw = ImageDraw.Draw(image)
-    unit = size * scale / 512
-
-    def box(x, y, wide, high, radius, colour):
-        draw.rounded_rectangle(
-            [x * unit, y * unit, (x + wide) * unit, (y + high) * unit], radius * unit, colour
-        )
-
-    for pin in PINS:
-        box(*pin, 6, green)
-    box(88, 88, 336, 336, 40, green)
-    draw.ellipse([v * unit for v in (128, 128, 168, 168)], (255, 255, 255, 150))
-    for line in LINES:
-        box(*line, 10, WHITE)
-    return image.resize((size, size), Image.LANCZOS)
+def drawn(size: int) -> Image.Image:
+    mark = SIZES[size]
+    # Size the root rather than ask resvg to fit: it rounds a fractional viewBox before scaling.
+    sized = MARK.replace("<svg ", f'<svg width="{mark}" height="{mark}" ', 1)
+    picture = Image.open(io.BytesIO(bytes(resvg_py.svg_to_bytes(svg_string=sized))))
+    icon = Image.new("RGBA", (size, size), (0, 0, 0, 0))
+    icon.alpha_composite(picture.convert("RGBA"), ((size - mark) // 2, (size - mark) // 2))
+    return icon
 
 
 if __name__ == "__main__":
     icons = ROOT / "plugins" / "icons"
     icons.mkdir(exist_ok=True)
     for size in (24, 48):
-        drawn(size).save(icons / f"light-{size}.png")
-        drawn(size, (52, 211, 153, 255)).save(icons / f"dark-{size}.png")
-    drawn(64).save(ROOT / "resources" / "icon.png")
+        # The mark brings its own background, so it is the same on a light toolbar and a dark.
+        for theme in ("light", "dark"):
+            drawn(size).save(icons / f"{theme}-{size}.png", optimize=True)
+    drawn(64).save(ROOT / "resources" / "icon.png", optimize=True)

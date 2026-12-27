@@ -1,4 +1,4 @@
 """SheetsData for KiCad: a part's schematic symbol from its maker's own datasheet."""
 
-VERSION = "0.2.0"
+VERSION = "0.2.1"
 IDENTIFIER = "com.sheetsdata.kicad"

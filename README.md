@@ -41,8 +41,9 @@ versions then.
 
 ## Use it
 
-1. Press the green chip at the right end of the toolbar of the schematic or the
-   PCB editor. In a narrow window it is behind the small arrow there.
+1. Press the SheetsData button, a black S on green, at the right end of the
+   toolbar of the schematic or the PCB editor. In a narrow window it is behind
+   the small arrow there.
 2. Type the order number, look at the pins, choose a library, press *Add symbol*.
 
 It offers this project's libraries, your own global ones, and a new library
